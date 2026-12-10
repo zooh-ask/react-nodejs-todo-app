@@ -244,13 +244,7 @@ form button:hover {
   margin: 0;
 }
 
-.todo-created-at {
-  font-size: 0.85rem;
-  color: var(--c-text-muted);
-  margin-top: 0.5rem;
-}
-
-.todo-updated-at {
+.todo-created-at, .todo-updated-at {
   font-size: 0.85rem;
   color: var(--c-text-muted);
   margin-top: 0.5rem;
