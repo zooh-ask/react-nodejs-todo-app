@@ -10,6 +10,7 @@ interface Todo {
   title: string;
   completed: boolean;
   createdAt: Date;
+  updatedAt: Date;
 }
 
 // ルーティング操作用オブジェクト
@@ -24,7 +25,7 @@ function handlseServerError(res: Response, err: unknown, message: string = 'サ�
 // ToDoの全データを返すルート
 router.get('/', async (req: Request, res: Response) => {
   try {
-    const sql = 'SELECT id, title, completed, created_at AS createdAt FROM todos WHERE user_id = ? ORDER BY createdAt DESC';
+    const sql = 'SELECT id, title, completed, created_at AS createdAt, updated_at as updatedAt FROM todos WHERE user_id = ? ORDER BY createdAt DESC';
     const params = [(req as any).user.id]
     const rows = await query<Todo>(sql, params);
     res.status(200).json(rows);
@@ -41,8 +42,8 @@ router.post('/', async (req: Request, res: Response) => {
     return;
   }
   try {
-    const sql = 'INSERT INTO todos (title, completed, created_at, user_id) VALUES (?, ?, ?, ?)';
-    const params = [title, false, new Date(), (req as any).user.id];
+    const sql = 'INSERT INTO todos (title, completed, user_id) VALUES (?, ?, ?)';
+    const params = [title, false, (req as any).user.id];
     await exec(sql, params);
     res.status(201).json({ message: 'ToDoを追加しました' });
   } catch (err) {
